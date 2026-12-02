@@ -1,4 +1,3 @@
-
 /**
  * This class runs the main loop. It asks the view for input, parses menu choices, calls the
  * model, and catches model exceptions 
@@ -59,13 +58,14 @@ public class TournamentController {
                 break;
             case 6:
                 handleQuit();
+                break;
             default:
-                view.showError("Please enter a number from 1 to 5");
+                view.showError("Please enter a number from 1 to 6");
         }
     }
     
     public void handleAddPlayer() {
-        while (running) {
+        while (true) {
             String name = view.readLine("Player name: ");
             if (name == null) {    // end of input
                 handleQuit();
