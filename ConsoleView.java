@@ -68,7 +68,8 @@ public class ConsoleView implements TournamentListener {
             System.out.println("The tournament has not commenced");
         }
         else {
-            System.out.println("Final champion: " + model.getChampion());
+            String title = model.getChampionTitle();
+            System.out.println("Final champion: " + model.getChampion() + (title == null ? "" : " (" + title + ")"));
             System.out.println("Matches played: " + model.getMatchCount());
             for (MatchResult r : model.getHistory()) {
                 System.out.println(" " + r);
@@ -77,10 +78,7 @@ public class ConsoleView implements TournamentListener {
         System.out.println("Thanks for playing!");
     }
     
-    /**
-     * Prints every player ranked by wins, with losses and current streak.
-     * The current champion is marked with an asterisk.
-     */
+    
     public void showLeaderboard() {
         System.out.println();
         System.out.println("=== Leaderboard ===");
@@ -101,7 +99,7 @@ public class ConsoleView implements TournamentListener {
             System.out.println("* current champion");
         }
     }
-
+    
     //Tournament Listener
     
     @Override

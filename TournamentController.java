@@ -1,3 +1,4 @@
+
 /**
  * This class runs the main loop. It asks the view for input, parses menu choices, calls the
  * model, and catches model exceptions 
@@ -58,14 +59,13 @@ public class TournamentController {
                 break;
             case 6:
                 handleQuit();
-                break;
             default:
-                view.showError("Please enter a number from 1 to 6");
+                view.showError("Please enter a number from 1 to 5");
         }
     }
     
     public void handleAddPlayer() {
-        while (true) {
+        while (running) {
             String name = view.readLine("Player name: ");
             if (name == null) {    // end of input
                 handleQuit();
@@ -99,14 +99,10 @@ public class TournamentController {
         }
     }
     
-    /**
-     * Shows the leaderboard. Reads model state only, so it never changes the roster,
-     * the queue, the champion, or the match count.
-     */
     public void handleLeaderboard() {
         view.showLeaderboard();
     }
-
+    
     public void handleQuit() {
         running = false;
         view.showSummary();

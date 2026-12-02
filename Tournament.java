@@ -1,3 +1,9 @@
+/**
+ * Tournament logic held here
+ * 
+ * @author Megan Ochoa
+ * @version 2026.11.10
+ */
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -90,6 +96,14 @@ public class Tournament {
     public String getChampion() {
         return champion == null ? null : champion.getName();
     }
+    
+    public int getChampionStreak() {
+        return champion == null ? 0 : champion.getCurrentStreak();
+    }
+    
+    public String getChampionTitle() {
+        return champion == null ? null : champion.getTitle();
+    }
  
     public String getNextChallenger() {
         return waiting.isEmpty() ? null : waiting.peek().getName();
@@ -121,14 +135,7 @@ public class Tournament {
         }
         listeners.add(l);
     }
- 
-    /**
-     * Returns every registered player ranked by record: most wins first, then fewest
-     * losses, then name in alphabetical order (ignoring case) to break ties.
-     * Works before the tournament starts (everyone is 0-0) and on an empty roster.
-     *
-     * @return an unmodifiable list of read-only player records, best first
-     */
+    
     public List<PlayerRecord> getLeaderboard() {
         List<PlayerRecord> board = new ArrayList<PlayerRecord>();
         for (Player p : roster.values()) {
@@ -148,7 +155,7 @@ public class Tournament {
         });
         return Collections.unmodifiableList(board);
     }
-
+ 
     Player getPlayer(String name) {
         return roster.get(name.trim().toLowerCase());
     }

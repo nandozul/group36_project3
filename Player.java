@@ -11,6 +11,8 @@ public class Player {
     
     public static final int Max_Name_Length = 50;
     
+    public static final int Min_Title_Streak = 2;
+    
     private final String name;
     private int wins;
     private int losses;
@@ -41,6 +43,13 @@ public class Player {
     }
     public int getCurrentStreak() {
         return currentStreak;
+    }
+    
+    public String getTitle() {
+        if (currentStreak < Min_Title_Streak) {
+            return null;
+        }
+        return currentStreak + "- Time Champion";
     }
     
     
