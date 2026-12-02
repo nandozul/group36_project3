@@ -6,7 +6,7 @@ import java.util.Scanner;
  * Tests the TournamentController by feeding it scripted input through a Scanner,
  * then checking the model's state afterward.
  *
- * @author Fernando Leon
+ * @author Fernando Zuniga Leon
  * @version 2026.11.12
  */
 public class TournamentControllerTest extends student.TestCase {
