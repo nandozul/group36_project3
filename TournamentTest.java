@@ -63,6 +63,53 @@ public class TournamentTest extends TestCase {
     }
 
     /**
+     * Tests that uppercase names are accepted and duplicate
+     * names are rejected regardless of capitalization.
+     */
+    public void testDuplicateCapitalization() {
+        tournament.addPlayer("IRON MAN");
+
+        assertEquals(1, tournament.getRosterSize());
+        assertEquals("IRON MAN",
+            tournament.getQueueOrder().get(0));
+
+        String[] duplicates = {
+            "IRON MAN", "Iron Man", "iron man", "iRoN mAn"
+        };
+
+        for (String name : duplicates) {
+            try {
+                tournament.addPlayer(name);
+                fail("Expected IllegalArgumentException");
+            }
+            catch (IllegalArgumentException e) {
+                assertNotNull(e.getMessage());
+            }
+
+            assertEquals(1, tournament.getRosterSize());
+            assertEquals(1, tournament.getQueueOrder().size());
+            assertEquals("IRON MAN",
+                tournament.getQueueOrder().get(0));
+        }
+    }
+
+    /**
+     * Tests that numeric-only names are rejected.
+     */
+    public void testNumericPlayerName() {
+        try {
+            tournament.addPlayer("12345");
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
+
+        assertEquals(0, tournament.getRosterSize());
+        assertEquals(0, tournament.getQueueOrder().size());
+    }
+
+    /**
      * Tests starting with too few players.
      */
     public void testStartTooFewPlayers() {

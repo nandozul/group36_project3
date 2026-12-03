@@ -60,6 +60,40 @@ public class PlayerTest extends student.TestCase {
             assertNotNull(e.getMessage());
         }
     }
+    
+    /**
+     * Tests that numeric-only names are rejected.
+     */
+    public void testNumericName() {
+        try {
+            new Player("12345");
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
+
+    /**
+     * Tests numeric-only names surrounded by spaces.
+     */
+    public void testNumericNameWithSpaces() {
+        try {
+            new Player("  12345  ");
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
+
+    /**
+     * Tests that names containing letters and numbers are valid.
+     */
+    public void testAlphanumericName() {
+        Player p = new Player("Player1");
+        assertEquals("Player1", p.getName());
+    }
 
     /**
      * Tests names longer than 50 characters.
