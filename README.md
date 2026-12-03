@@ -31,6 +31,25 @@ java Main
 ```
 On Windows, use `;` instead of `:` in the classpath.
 
+### Running the GUI (Jexer)
+
+The project also has a GUI version built with the Jexer library. The Jexer jar is
+included in the repo at `lib/jexer-1.7.0.jar` and is already on the Eclipse build
+path, so nothing extra needs to be downloaded.
+
+- **In Eclipse:** right-click `JexerMain.java` > Run As > Java Application. It opens
+  in its own window.
+- **From the command line:**
+  ```
+  javac -cp .:lib/jexer-1.7.0.jar *.java
+  java -cp .:lib/jexer-1.7.0.jar JexerMain
+  ```
+  (Compiling `*.java` also compiles the tests, so `student.jar` must be on the
+  classpath too, as above. On Windows, use `;` instead of `:`.)
+
+`Main` launches the console version and `JexerMain` launches the GUI. Both use the
+same model.
+
 ## Using the program
 
 Menu: 1) Add challenger, 2) Start tournament, 3) Play next match, 4) Show champion
@@ -46,16 +65,19 @@ Ctrl+Z), which quits cleanly.
 **Model:** `Player`, `PlayerQueue` (with private inner `Node`), `MatchResult`,
 `PlayerRecord`, `Tournament`, `TournamentListener` (interface)
 
-**View:** `ConsoleView`
+**View:** `ConsoleView`, `JexerView` (GUI)
 
-**Controller:** `TournamentController`, `Main`
+**Controller:** `TournamentController`, `Main`, `JexerMain` (GUI entry point)
 
 **Tests:** `PlayerQueueTest`, `PlayerTest`, `TournamentTest`,
 `TournamentControllerTest` (59 tests)
 
-**Features beyond the MVP:** leaderboard (D4 change feature) and streak titles
+**Features beyond the MVP:** leaderboard (D4 change feature); streak titles
 (stretch goal: a champion with 2 or more straight wins earns a title such as
-"2- Time Champion", shown in the final summary).
+"2- Time Champion", shown in the final summary); and a GUI (stretch goal: a second
+view built with Jexer, run from `JexerMain`). The GUI is a second view on the same
+model: `JexerView` implements `TournamentListener` like `ConsoleView` does, and the
+model doesn't know which view is attached.
 
 ## Attribution
 
@@ -70,6 +92,8 @@ Ctrl+Z), which quits cleanly.
 | `ConsoleView.java` | Megan | Drafted with GenAI assistance; leaderboard display and title in summary added; reviewed by group |
 | `TournamentController.java` | Fernando | Drafted with GenAI assistance; leaderboard case, quit fix, and add-player fix; reviewed by Fernando |
 | `Main.java` | Megan | Drafted with GenAI assistance; reviewed by group |
+| `JexerView.java` | Tanvi; Megan | Drafted by Megan and Tanvi |reviewed by group
+| `JexerMain.java` | Tanvi; Megan | Drafted by Megan and Tanvi |reviewed by group
 | `PlayerQueueTest.java` | Tanvi | Drafted with GenAI assistance; reviewed by group |
 | `PlayerTest.java` | Zachias; Fernando | Zachias drafted with GenAI assistance; title tests GenAI-drafted, reviewed by Fernando |
 | `TournamentTest.java` | Zachias; Fernando | Zachias drafted with GenAI assistance; stress, listener, leaderboard, and title tests GenAI-drafted, reviewed by Fernando |
