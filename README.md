@@ -65,7 +65,7 @@ Ctrl+Z), which quits cleanly.
 | `PlayerQueue.java` | Tanvi | Drafted with GenAI assistance; reviewed by group |
 | `MatchResult.java` | Megan | Drafted with GenAI assistance; reviewed by group |
 | `PlayerRecord.java` | Fernando | GenAI-drafted for the leaderboard; reviewed by Fernando |
-| `Tournament.java` | Megan; [Name] | Megan drafted with GenAI assistance; leaderboard and champion title methods [who and how] |
+| `Tournament.java` | Megan | Megan drafted with GenAI assistance; leaderboard and champion title methods Fernando Drafted with GenAI assistance|
 | `TournamentListener.java` | Megan | Drafted with GenAI assistance; reviewed by group |
 | `ConsoleView.java` | Megan | Drafted with GenAI assistance; leaderboard display and title in summary added; reviewed by group |
 | `TournamentController.java` | Fernando | Drafted with GenAI assistance; leaderboard case, quit fix, and add-player fix; reviewed by Fernando |
@@ -74,7 +74,7 @@ Ctrl+Z), which quits cleanly.
 | `PlayerTest.java` | Zachias; Fernando | Zachias drafted with GenAI assistance; title tests GenAI-drafted, reviewed by Fernando |
 | `TournamentTest.java` | Zachias; Fernando | Zachias drafted with GenAI assistance; stress, listener, leaderboard, and title tests GenAI-drafted, reviewed by Fernando |
 | `TournamentControllerTest.java` | Fernando | Drafted with GenAI assistance; reviewed by group |
-| `README.md` | Fernando; | reviewed by group |
+| `README.md` | Fernando | reviewed by group |
 
 ## GenAI note (since D4)
 
