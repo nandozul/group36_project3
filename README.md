@@ -82,5 +82,3 @@ We used Claude to check our final code against the Deliverable 5 requirements. I
 found that choosing Quit (6) also printed an error because `case 6` was missing a
 `break`, and that our D4 test updates and `handleAddPlayer` fix had not been merged
 into the repository.
-[Add what your group reviewed, changed, or wrote yourselves, for example the streak
-titles feature and any other work done since D4.]
